@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete JS Form Validation</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --error-color: #e74c3c;
+            --success-color: #27ae60;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        .input-error {
+            border-color: var(--error-color) !important;
+        }
+        .input-success {
+            border-color: var(--success-color) !important;
+        }
+        .feedback {
+            font-size: 0.85em;
+            margin-top: 5px;
+            height: 1.2em; /* Reserve space to prevent layout shifting */
+        }
+        .error-message {
+            color: var(--error-color);
+        }
+        .success-message {
+            color: var(--success-color);
+        }
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🚀 User Registration</h2>
+        <form id="myForm" onsubmit="return validateForm(event);">
+            <div class="form-group">
+                <label for="username">Username (min 5 chars)</label>
+                <input type="text" id="username" name="username" oninput="validateUsername()" required>
+                <div id="username-feedback" class="feedback"></div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" oninput="validateEmail()" required>
+                <div id="email-feedback" class="feedback"></div>
+            </div>
+            <button type="submit">Submit Registration</button>
+        </form>
+    </div>
+    <script>
+        const getEl = (id) => document.getElementById(id);
+        function validateUsername() {
+            const inputEl = getEl('username');
+            const feedbackEl = getEl('username-feedback');
+            const value = inputEl.value.trim();
+            inputEl.classList.remove('input-error', 'input-success');
+            feedbackEl.className = 'feedback';
+            feedbackEl.textContent = '';
+            if (value.length === 0) {
+                feedbackEl.textContent = 'Username is required.';
+                feedbackEl.classList.add('error-message');
+            } else if (value.length < 5) {
+                inputEl.classList.add('input-error');
+                feedbackEl.textContent = 'Must be 5 characters minimum.';
+                feedbackEl.classList.add('error-message');
+            } else {
+                inputEl.classList.add('input-success');
+                feedbackEl.textContent = 'Username looks good!';
+                feedbackEl.classList.add('success-message');
+            }
+        }
+        function validateEmail() {
+            const inputEl = getEl('email');
+            const feedbackEl = getEl('email-feedback');
+            const value = inputEl.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+            inputEl.classList.remove('input-error', 'input-success');
+            feedbackEl.className = 'feedback';
+            feedbackEl.textContent = '';
+            if (value.length === 0) {
+                feedbackEl.textContent = 'Email is required.';
+                feedbackEl.classList.add('error-message');
+            } else if (!emailRegex.test(value)) {
+                inputEl.classList.add('input-error');
+                feedbackEl.textContent = 'Please enter a valid email format (e.g., user@domain.com).';
+                feedbackEl.classList.add('error-message');
+            } else {
+                inputEl.classList.add('input-success');
+                feedbackEl.textContent = 'Email is valid!';
+                feedbackEl.classList.add('success-message');
+            }
+        }
+        function validateForm(event) {
+            validateUsername();
+            validateEmail();
+            const usernameInput = getEl('username');
+            const emailInput = getEl('email');
+            const hasError = usernameInput.classList.contains('input-error') || 
+                             emailInput.classList.contains('input-error') ||
+                             usernameInput.value.length === 0 || 
+                             !emailInput.value.includes('@'); 
+            if (hasError) {
+                event.preventDefault(); 
+                alert("🚫 Validation failed! Please fix the highlighted errors before submitting.");
+                return false;
+            } else {
+                alert("✅ Success! Form data is valid and ready to submit.");
+                return true;
+            }
+        }
+    </script>
+</body>
+</html>

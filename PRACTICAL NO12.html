@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Conditionals and Loops Demo</title>
+
+    <!-- CSS Styling for Visual Clarity and Aesthetics -->
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --info-color: #17a2b8;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #e9ecef;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--info-color);
+            border-left: 5px solid var(--info-color);
+            padding-left: 10px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .demo-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .output-box {
+            background-color: #f1f1f1;
+            border-left: 3px solid var(--success-color);
+            padding: 10px 15px;
+            margin-top: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            min-height: 50px;
+        }
+
+        strong {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>JavaScript Control Flow Demonstration</h1>
+        <p>This page executes and displays the results of various JavaScript conditional statements (<code>if/else</code>, <code>switch</code>) and looping structures (<code>for</code>, <code>while</code>, <code>do...while</code>).</p>
+
+        <!-- Output container where JavaScript will place its results -->
+        <div id="outputContainer">
+            <!-- Content will be generated here by the script -->
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Function to create and append demo sections to the page
+        function displayDemo(title, description, content) {
+            const container = document.getElementById('outputContainer');
+
+            const card = document.createElement('div');
+            card.className = 'demo-card';
+
+            const heading = document.createElement('h2');
+            heading.textContent = title;
+
+            const desc = document.createElement('p');
+            desc.innerHTML = description;
+
+            const outputBox = document.createElement('div');
+            outputBox.className = 'output-box';
+            outputBox.textContent = content;
+
+            card.appendChild(heading);
+            card.appendChild(desc);
+            card.appendChild(outputBox);
+            container.appendChild(card);
+        }
+
+        // =======================================================
+        // 1. Conditional Statements
+        // =======================================================
+
+        function demonstrateConditionals() {
+            let result = '';
+            const userScore = 85;
+            const dayOfWeek = 'Monday';
+
+            // --- IF / ELSE IF / ELSE ---
+            result += "--- IF / ELSE IF / ELSE ---\n";
+            result += `User Score: ${userScore}\n`;
+            
+            if (userScore >= 90) {
+                result += "Grade: A (Excellent!)\n";
+            } else if (userScore >= 80) {
+                result += "Grade: B (Well done!)\n";
+            } else if (userScore >= 70) {
+                result += "Grade: C (Good effort!)\n";
+            } else {
+                result += "Grade: D (Needs improvement)\n";
+            }
+            result += "\n";
+
+            // --- SWITCH Statement ---
+            result += "--- SWITCH Statement ---\n";
+            result += `Day: ${dayOfWeek}\n`;
+
+            switch (dayOfWeek) {
+                case 'Saturday':
+                case 'Sunday':
+                    result += "It's the weekend!\n";
+                    break;
+                case 'Monday':
+                    result += "Start of the work week.\n";
+                    break;
+                default:
+                    result += "It's a regular weekday.\n";
+                    break;
+            }
+
+            displayDemo(
+                "Conditional Statements (if/else and switch)",
+                `Demonstrates how to execute different code blocks based on conditions. The score is <strong>${userScore}</strong> and the day is <strong>${dayOfWeek}</strong>.`,
+                result
+            );
+        }
+
+        // =======================================================
+        // 2. Looping Structures
+        // =======================================================
+
+        function demonstrateLoops() {
+            let result = '';
+
+            // --- FOR Loop ---
+            result += "--- 1. FOR Loop (Count 1 to 5) ---\n";
+            result += "for (let i = 1; i <= 5; i++) {\n";
+            for (let i = 1; i <= 5; i++) {
+                result += `   Iteration: ${i}\n`;
+            }
+            result += "\n";
+
+            // --- WHILE Loop ---
+            result += "--- 2. WHILE Loop (Count down from 3) ---\n";
+            result += "let count = 3; while (count > 0) {\n";
+            let count = 3;
+            while (count > 0) {
+                result += `   Countdown: ${count}\n`;
+                count--;
+            }
+            result += `Final value of count: ${count}\n`;
+            result += "\n";
+
+            // --- DO...WHILE Loop ---
+            result += "--- 3. DO...WHILE Loop (Executes at least once) ---\n";
+            result += "let x = 0; do { x++; } while (x < 1);\n";
+            
+            let x = 0;
+            let doWhileResult = "";
+            do {
+                doWhileResult += `   Loop executed. x is now: ${x}\n`;
+                x++;
+            } while (x < 0); // Condition is false, but loop runs once!
+            
+            result += doWhileResult;
+            result += `The loop ran ${x} time(s), even though the condition (x < 0) was initially false.\n`;
+
+
+            displayDemo(
+                "Looping Structures (for, while, do...while)",
+                "Loops allow code to be executed repeatedly. This section demonstrates the three main types.",
+                result
+            );
+        }
+
+
+        // =======================================================
+        // Run all demonstrations when the page loads
+        // =======================================================
+        window.onload = function() {
+            demonstrateConditionals();
+            demonstrateLoops();
+        };
+
+    </script>
+
+</body>
+</html>
